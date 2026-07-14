@@ -105,7 +105,6 @@
             <div class="flex space-x-2 overflow-x-auto scrollbar-hide py-1 px-1">
                 <button onclick="showView('intro')" class="nav-btn bg-slate-700 text-white px-4 py-2 rounded-lg text-xs font-black transition-all shadow-md shrink-0"><i class="fa-solid fa-book-open mr-1"></i> Teoría</button>
                 <button onclick="showView('escenarios')" class="nav-btn text-slate-400 hover:text-white px-4 py-2 rounded-lg text-xs font-black transition-all hover:bg-slate-800 shrink-0"><i class="fa-solid fa-flask text-emerald-400 mr-1"></i> Escenarios</button>
-                <button onclick="showView('cuaderno')" class="nav-btn text-slate-400 hover:text-white px-4 py-2 rounded-lg text-xs font-black transition-all hover:bg-slate-800 shrink-0"><i class="fa-solid fa-upload text-blue-400 mr-1"></i> Evidencias</button>
                 <button onclick="showView('evaluacion')" class="nav-btn text-yellow-400 border border-yellow-500 hover:bg-yellow-500 hover:text-slate-900 px-4 py-2 rounded-lg text-xs font-black transition-all shrink-0"><i class="fa-solid fa-star mr-1"></i> Valoración</button>
                 <button onclick="toggleBadgesModal()" class="text-purple-400 border border-purple-500 hover:bg-purple-500 hover:text-white px-4 py-2 rounded-lg text-xs font-black transition-all shrink-0 shadow-[0_0_10px_rgba(168,85,247,0.3)]"><i class="fa-solid fa-trophy mr-1"></i> Logros</button>
             </div>
@@ -319,42 +318,6 @@
             </div>
         </section>
 
-        <!-- VISTA: CUADERNO DE EVIDENCIAS -->
-        <section id="view-cuaderno" class="view-section relative py-8 px-4">
-            <div class="max-w-3xl mx-auto">
-                <div class="glass-panel rounded-[1.5rem] p-6 sm:p-10 border-t-8 border-blue-500 shadow-xl">
-                    <h2 class="text-2xl sm:text-3xl font-black text-white mb-3"><i class="fa-solid fa-camera-retro text-blue-400 mr-2"></i> Mis Representaciones Externas</h2>
-                    <p class="text-slate-200 text-sm mb-6 font-bold bg-slate-800/60 p-4 rounded-xl border-l-4 border-blue-500">
-                        Sube una foto del dibujo de tu modelo. Luego, explica cómo se distribuyó la energía.
-                    </p>
-                    
-                    <form onsubmit="guardarRepresentacion(event)" class="space-y-6">
-                        <div class="bg-slate-800/80 p-6 rounded-2xl border border-dashed border-slate-500 hover:border-blue-400 transition-colors">
-                            <label class="block text-white font-black text-sm mb-4"><span class="bg-blue-500 text-white px-2 py-0.5 rounded mr-2">1</span> Sube tu dibujo (Foto/Imagen):</label>
-                            <input type="file" id="file-upload" accept="image/*" class="text-slate-300 file:mr-4 file:py-2 file:px-6 file:rounded-full file:border-0 file:text-sm file:font-black file:bg-blue-500 file:text-white hover:file:bg-blue-400 cursor-pointer w-full transition-colors" onchange="previewImage(event)">
-                            <div id="image-preview-container" class="mt-4 hidden relative flex justify-center bg-slate-900 rounded-xl p-4 border border-slate-700 shadow-inner">
-                                <img id="image-preview" src="" alt="Vista previa" class="max-h-64 rounded-lg shadow-xl object-contain">
-                                <button type="button" onclick="clearImage()" class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-red-600 shadow-lg transform hover:scale-110"><i class="fa-solid fa-trash-can"></i></button>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-600 shadow-md relative">
-                            <label class="block text-white font-black text-sm mb-3"><span class="bg-blue-500 text-white px-2 py-0.5 rounded mr-2">2</span> Explicación de tu Modelo:</label>
-                            <textarea id="texto-representacion" required class="w-full bg-slate-900/90 border border-slate-600 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none h-32 leading-relaxed transition-all shadow-inner" placeholder="Ejemplo: En mi dibujo muestro cómo la persona al correr (metabólica) genera movimiento (cinética)..."></textarea>
-                        </div>
-
-                        <button type="submit" id="btn-save-evidence" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 text-white font-black py-4 px-6 rounded-xl shadow-lg transition-transform hover:scale-[1.02] text-sm uppercase">
-                            <i class="fa-solid fa-floppy-disk mr-2"></i> Guardar Evidencia
-                        </button>
-                        
-                        <div id="msg-evidencia" class="hidden bg-emerald-900/60 border border-emerald-500 text-emerald-400 p-4 rounded-xl text-center font-black mt-4 shadow-md text-sm">
-                            <i class="fa-solid fa-circle-check text-2xl mb-1 block"></i>Evidencia guardada exitosamente.
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
-
         <!-- VISTA: VALORACIÓN FINAL -->
         <section id="view-evaluacion" class="view-section relative py-8 px-4">
             <div class="max-w-3xl mx-auto">
@@ -365,54 +328,8 @@
                     </p>
                     
                     <form onsubmit="guardarValoracion(event)" class="space-y-6">
-                        <div class="space-y-4">
-                            <!-- Likert Block -->
-                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-600 shadow-md">
-                                <p class="text-white font-black text-sm mb-4">1. Las animaciones interactivas (Físicas Reales) y audios me ayudaron a imaginar mejor las situaciones.</p>
-                                <div class="flex justify-between items-center">
-                                    <span class="text-xs text-red-400 font-black hidden sm:block uppercase">Desacuerdo</span>
-                                    <div class="flex gap-4 sm:gap-6 bg-slate-900 px-6 py-2 rounded-full border border-slate-700 shadow-inner">
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q1" value="1" required class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">1</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q1" value="2" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">2</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q1" value="3" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">3</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q1" value="4" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">4</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q1" value="5" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">5</span></label>
-                                    </div>
-                                    <span class="text-xs text-emerald-400 font-black hidden sm:block uppercase">Acuerdo</span>
-                                </div>
-                            </div>
-                            
-                            <!-- Likert Block 2 -->
-                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-600 shadow-md">
-                                <p class="text-white font-black text-sm mb-4">2. Las gráficas dinámicas facilitaron entender cómo se reparte y disipa la energía.</p>
-                                <div class="flex justify-between items-center">
-                                    <span class="text-xs text-red-400 font-black hidden sm:block uppercase">Desacuerdo</span>
-                                    <div class="flex gap-4 sm:gap-6 bg-slate-900 px-6 py-2 rounded-full border border-slate-700 shadow-inner">
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q2" value="1" required class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">1</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q2" value="2" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">2</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q2" value="3" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">3</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q2" value="4" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">4</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q2" value="5" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">5</span></label>
-                                    </div>
-                                    <span class="text-xs text-emerald-400 font-black hidden sm:block uppercase">Acuerdo</span>
-                                </div>
-                            </div>
-
-                            <!-- Likert Block 3 -->
-                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-600 shadow-md">
-                                <p class="text-white font-black text-sm mb-4">3. Conectar física con comida (Joules/calorías) me ayudó a entender mejor la energía química.</p>
-                                <div class="flex justify-between items-center">
-                                    <span class="text-xs text-red-400 font-black hidden sm:block uppercase">Desacuerdo</span>
-                                    <div class="flex gap-4 sm:gap-6 bg-slate-900 px-6 py-2 rounded-full border border-slate-700 shadow-inner">
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q3" value="1" required class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">1</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q3" value="2" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">2</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q3" value="3" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">3</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q3" value="4" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">4</span></label>
-                                        <label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q3" value="5" class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">5</span></label>
-                                    </div>
-                                    <span class="text-xs text-emerald-400 font-black hidden sm:block uppercase">Acuerdo</span>
-                                </div>
-                            </div>
+                        <div id="likert-container" class="space-y-4">
+                            <!-- Los 11 ítems del Instrumento #2 (Escala Tipo Likert) se generan aquí por JS -->
                         </div>
 
                         <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-600 shadow-md">
@@ -425,6 +342,9 @@
                         </button>
                         <div id="msg-final" class="hidden bg-emerald-900/60 border border-emerald-500 text-emerald-400 p-4 rounded-xl text-center font-black mt-4 shadow-md text-sm">
                             <i class="fa-solid fa-circle-check text-2xl mb-1 block"></i>Datos guardados con éxito para la investigación.
+                        </div>
+                        <div id="msg-final-error" class="hidden bg-red-900/60 border border-red-500 text-red-400 p-4 rounded-xl text-center font-black mt-4 shadow-md text-sm">
+                            <i class="fa-solid fa-triangle-exclamation text-2xl mb-1 block"></i>No se pudo enviar en línea (revisa la conexión a internet). Tus respuestas quedaron guardadas en este computador; avísale a tu profesor.
                         </div>
                     </form>
                 </div>
@@ -496,9 +416,50 @@
             { id: 'quiz_novato', icon: 'fa-brain', color: 'text-pink-400', bg: 'bg-pink-400/20', border: 'border-pink-500', title: 'Mente Curiosa', desc: 'Responder bien 1 Mini-Reto' },
             { id: 'quiz_master', icon: 'fa-crown', color: 'text-yellow-400', bg: 'bg-yellow-400/20', border: 'border-yellow-500', title: 'Sabio Energético', desc: 'Responder bien 10 Mini-Retos' },
             { id: 'chef_energia', icon: 'fa-utensils', color: 'text-cyan-400', bg: 'bg-cyan-400/20', border: 'border-cyan-500', title: 'Chef Físico', desc: 'Resolver los retos de la cocina' },
-            { id: 'evidence', icon: 'fa-camera', color: 'text-orange-400', bg: 'bg-orange-400/20', border: 'border-orange-500', title: 'Investigador', desc: 'Subir una evidencia' },
             { id: 'graduate', icon: 'fa-graduation-cap', color: 'text-purple-400', bg: 'bg-purple-400/20', border: 'border-purple-500', title: 'Graduado', desc: 'Completar la valoración' }
         ];
+
+        // ==========================================
+        // ESCALA TIPO LIKERT — Instrumento #2 (11 ítems oficiales)
+        // ==========================================
+        // ⚠️ Michael: reemplaza esta URL por la de tu propio Google Apps Script
+        // (ver instrucciones aparte). Mientras esté vacía, las respuestas solo
+        // quedan respaldadas en este navegador (localStorage).
+        const SHEETS_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxztMBrJ5RclgDr2SoO7wFDms7iMootvF0W1u88MqPmwkM_a9Z_VQZMSKbKQmlS5-NP/exec";
+
+        const LIKERT_ITEMS = [
+            "El OVA me ayudó a entender mejor qué es la energía.",
+            "El OVA me permitió comprender cómo ocurre la transformación de la energía.",
+            "Después de usar el OVA, puedo explicar mejor los procesos de transformación de la energía.",
+            "El OVA facilitó que comprendiera conceptos que antes me parecían difíciles.",
+            "Las imágenes y simulaciones del OVA facilitaron la comprensión del tema.",
+            "El OVA me permitió mejorar la forma en que explico la transformación de la energía.",
+            "El diseño del OVA (imágenes, colores, estructura) facilitó el aprendizaje.",
+            "El OVA me ayudó a relacionar la energía con situaciones de mi vida diaria.",
+            "Las situaciones presentadas en el OVA fueron cercanas a mi realidad.",
+            "Me gustaría aprender otros temas usando este tipo de herramienta.",
+            "Las actividades del OVA fueron claras y comprensibles."
+        ];
+
+        function renderLikert() {
+            const cont = document.getElementById('likert-container');
+            if (!cont) return;
+            cont.innerHTML = LIKERT_ITEMS.map((texto, i) => {
+                const n = i + 1;
+                return `
+                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-600 shadow-md">
+                                <p class="text-white font-black text-sm mb-4">${n}. ${texto}</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-red-400 font-black hidden sm:block uppercase">Desacuerdo</span>
+                                    <div class="flex gap-4 sm:gap-6 bg-slate-900 px-6 py-2 rounded-full border border-slate-700 shadow-inner">
+                                        ${[1,2,3,4,5].map(v => `<label class="flex flex-col items-center cursor-pointer hover:text-emerald-400"><input type="radio" name="q${n}" value="${v}" ${v===1 ? 'required' : ''} class="w-5 h-5 accent-emerald-500 mb-1"><span class="text-sm font-bold">${v}</span></label>`).join('')}
+                                    </div>
+                                    <span class="text-xs text-emerald-400 font-black hidden sm:block uppercase">Acuerdo</span>
+                                </div>
+                            </div>`;
+            }).join('');
+        }
+        renderLikert();
 
         function initAudio() {
             if (!audioCtx) {
@@ -1719,66 +1680,69 @@ function renderBadges() {
         }
 
         // ==========================================
-        // EVIDENCIAS Y LIKERT
+        // VALORACIÓN (LIKERT) — envío a Google Sheets
         // ==========================================
-        function previewImage(event) {
-            const input = event.target;
-            const previewCont = document.getElementById('image-preview-container');
-            const previewImg = document.getElementById('image-preview');
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) { previewImg.src = e.target.result; previewCont.classList.remove('hidden'); }
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-        function clearImage() {
-            document.getElementById('file-upload').value = "";
-            document.getElementById('image-preview-container').classList.add('hidden');
-        }
-
-        function guardarRepresentacion(e) {
-            e.preventDefault();
-            const texto = document.getElementById('texto-representacion').value;
-            const btn = document.getElementById('btn-save-evidence');
-            
-            if(texto.trim().length < 20) { 
-                let errorMsg = document.getElementById('msg-error-evidencia');
-                if (!errorMsg) {
-                    errorMsg = document.createElement('div');
-                    errorMsg.id = 'msg-error-evidencia';
-                    errorMsg.className = 'bg-red-900/60 border border-red-500 text-red-400 p-4 rounded-xl text-center font-black mt-4 shadow-md text-sm';
-                    errorMsg.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-2xl mb-1 block"></i>Escribe una explicación más detallada (al menos 20 caracteres).';
-                    btn.parentNode.insertBefore(errorMsg, btn.nextSibling);
-                }
-                setTimeout(() => { if(errorMsg) errorMsg.remove(); }, 3500);
-                return; 
-            }
-
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> ENVIANDO EVIDENCIA...';
-            btn.disabled = true;
-            setTimeout(() => {
-                btn.style.display = 'none';
-                document.getElementById('msg-evidencia').classList.remove('hidden');
-                
-                // GAMIFICACIÓN: Subir evidencia
-                unlockAchievement('evidence');
-                addXP(150, 'Evidencia subida correctamente');
-            }, 1500);
-        }
-
-        function guardarValoracion(e) {
+        async function guardarValoracion(e) {
             e.preventDefault();
             const btn = document.getElementById('btn-final-save');
+            const msgOk = document.getElementById('msg-final');
+            const msgErr = document.getElementById('msg-final-error');
+            msgOk.classList.add('hidden');
+            msgErr.classList.add('hidden');
+
+            // Reunir las 11 respuestas Likert
+            const respuestas = {};
+            for (let n = 1; n <= LIKERT_ITEMS.length; n++) {
+                const sel = document.querySelector(`input[name="q${n}"]:checked`);
+                respuestas[`item_${n}`] = sel ? sel.value : "";
+            }
+
+            const registro = {
+                timestamp: new Date().toISOString(),
+                nombre: userData.nombre || "",
+                curso: userData.curso || "",
+                ...respuestas,
+                comentario: document.getElementById('val-texto').value
+            };
+
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> GUARDANDO REGISTROS...';
             btn.disabled = true;
+
+            // Respaldo local inmediato (por si falla la conexión a internet)
+            try {
+                const previos = JSON.parse(localStorage.getItem('valoraciones_ova') || '[]');
+                previos.push(registro);
+                localStorage.setItem('valoraciones_ova', JSON.stringify(previos));
+            } catch (err) { /* localStorage no disponible; se ignora */ }
+
+            let enviadoOK = false;
+            if (SHEETS_ENDPOINT_URL && !SHEETS_ENDPOINT_URL.startsWith("PEGA_AQUI")) {
+                try {
+                    await fetch(SHEETS_ENDPOINT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', // Apps Script Web Apps no siempre devuelven CORS; no-cors evita que el fetch falle
+                        headers: { 'Content-Type': 'text/plain' },
+                        body: JSON.stringify(registro)
+                    });
+                    enviadoOK = true;
+                } catch (err) {
+                    enviadoOK = false;
+                }
+            }
+
             setTimeout(() => {
                 btn.style.display = 'none';
-                document.getElementById('msg-final').classList.remove('hidden');
-                
+                if (SHEETS_ENDPOINT_URL && !SHEETS_ENDPOINT_URL.startsWith("PEGA_AQUI")) {
+                    (enviadoOK ? msgOk : msgErr).classList.remove('hidden');
+                } else {
+                    // Sin URL configurada todavía: se guardó localmente
+                    msgOk.classList.remove('hidden');
+                }
+
                 // GAMIFICACIÓN: Completar formulario
                 unlockAchievement('graduate');
                 addXP(200, 'Valoración enviada. ¡Gracias!');
-            }, 1500);
+            }, 1000);
         }
 
         // ==========================================
